@@ -32,6 +32,10 @@
       --color-wq7-btn: #168b6a;
       --color-wq7-shadow: rgba(22, 139, 106, 0.45);
 
+      --color-ds: #f47a42;
+      --color-ds-btn: #e45526;
+      --color-ds-shadow: rgba(228, 85, 38, 0.45);
+
       /* Typography & Radius */
       --font-family: 'Geist', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --radius-card: 12px;
@@ -120,10 +124,17 @@
     /* ─── Grid Container ─────────────────────────────────────────────── */
     .grid-container {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      max-width: 1140px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 1400px;
       width: 100%;
+    }
+
+    @media (max-width: 1180px) {
+      .grid-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 760px;
+      }
     }
 
     @media (max-width: 960px) {
@@ -160,6 +171,9 @@
     }
     .card:nth-child(3) {
       animation: fadeSlideUp 0.75s 0.45s var(--ease-qpay) forwards;
+    }
+    .card:nth-child(4) {
+      animation: fadeSlideUp 0.75s 0.60s var(--ease-qpay) forwards;
     }
 
     /* Hover elevation & border change */
@@ -230,6 +244,14 @@
       --card-glow-color: rgba(48, 209, 150, 0.16);
       --card-shadow-btn: var(--color-wq7-shadow);
       --card-icon-bg: rgba(48, 209, 150, 0.12);
+    }
+
+    .card-ds {
+      --card-accent: var(--color-ds);
+      --card-btn: var(--color-ds-btn);
+      --card-glow-color: rgba(244, 122, 66, 0.16);
+      --card-shadow-btn: var(--color-ds-shadow);
+      --card-icon-bg: rgba(244, 122, 66, 0.12);
     }
 
     /* ─── Card Header Elements ───────────────────────────────────────── */
@@ -340,6 +362,11 @@
     .card:nth-child(3) .feature-item:nth-child(2) { animation: slideInFeature 0.4s 0.85s ease forwards; }
     .card:nth-child(3) .feature-item:nth-child(3) { animation: slideInFeature 0.4s 0.95s ease forwards; }
     .card:nth-child(3) .feature-item:nth-child(4) { animation: slideInFeature 0.4s 1.05s ease forwards; }
+
+    .card:nth-child(4) .feature-item:nth-child(1) { animation: slideInFeature 0.4s 0.90s ease forwards; }
+    .card:nth-child(4) .feature-item:nth-child(2) { animation: slideInFeature 0.4s 1.00s ease forwards; }
+    .card:nth-child(4) .feature-item:nth-child(3) { animation: slideInFeature 0.4s 1.10s ease forwards; }
+    .card:nth-child(4) .feature-item:nth-child(4) { animation: slideInFeature 0.4s 1.20s ease forwards; }
 
     /* ─── Divider & CTA ──────────────────────────────────────────────── */
     .divider {
@@ -456,7 +483,77 @@
   <!-- Product Cards Grid -->
   <main class="grid-container">
 
-    <!-- Card 1: AOA -->
+    <!-- Card 1: Design System -->
+    <article class="card card-ds">
+      <div class="card-glow"></div>
+
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <circle cx="17.5" cy="17.5" r="3.5"/>
+        </svg>
+      </div>
+
+      <div class="card-title-row">
+        <h2 class="card-title">Design System</h2>
+        <span class="card-abbr">DS</span>
+      </div>
+
+      <p class="card-description">Shared Vue 3 component library and design tokens that keep every QPay product visually and behaviorally consistent.</p>
+
+      <ul class="features-list">
+        <li class="feature-item"><span class="dot"></span>70+ Vue &amp; PrimeVue components</li>
+        <li class="feature-item"><span class="dot"></span>Tokenized palette, Geist typography</li>
+        <li class="feature-item"><span class="dot"></span>Light &amp; dark mode, carrier themes</li>
+        <li class="feature-item"><span class="dot"></span>Plan cards, steppers &amp; receipts</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <a class="cta-btn" href="https://claude.ai/artifact/6L5kFnq3K4UWsMfYmiifRt?sk=kcJsHwxErkI-QdG8jRjQzw" target="_blank" rel="noopener noreferrer">
+        Launch DS
+        <span class="cta-arrow">&rarr;</span>
+      </a>
+    </article>
+
+    <!-- Card 2: WQ7 -->
+    <article class="card card-wq7">
+      <div class="card-glow"></div>
+
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+          <polyline points="6 8 10 12 14 8 18 12"/>
+        </svg>
+      </div>
+
+      <div class="card-title-row">
+        <h2 class="card-title">Wireless Q7 Portal</h2>
+        <span class="card-abbr">WQ7</span>
+      </div>
+
+      <p class="card-description">Mission-critical telecom transaction terminal supporting real-time inventory, invoicing, and carrier gateways.</p>
+
+      <ul class="features-list">
+        <li class="feature-item"><span class="dot"></span>Orders &amp; transaction dashboard</li>
+        <li class="feature-item"><span class="dot"></span>Multi-carrier inventory sync</li>
+        <li class="feature-item"><span class="dot"></span>Invoice generation &amp; tracking</li>
+        <li class="feature-item"><span class="dot"></span>User preferences &amp; roles</li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <a class="cta-btn" href="https://claude.ai/artifact/7VVhMMkfXoMqB292QsTJtN?sk=eotsHCP6hZkuQKTP9-fTbQ#artboard-69f5f0c7be0d" target="_blank" rel="noopener noreferrer">
+        Launch WQ7
+        <span class="cta-arrow">&rarr;</span>
+      </a>
+    </article>
+
+    <!-- Card 3: AOA -->
     <article class="card card-aoa">
       <div class="card-glow"></div>
       
@@ -491,7 +588,7 @@
       </a>
     </article>
 
-    <!-- Card 2: CRM -->
+    <!-- Card 4: CRM -->
     <article class="card card-crm">
       <div class="card-glow"></div>
 
@@ -522,41 +619,6 @@
 
       <a class="cta-btn" href="https://claude.ai/design/p/e9a722df-2f16-4863-9ada-6d06f0ba7cc7?file=CRM-v20.html" target="_blank" rel="noopener noreferrer">
         Launch CRM
-        <span class="cta-arrow">&rarr;</span>
-      </a>
-    </article>
-
-    <!-- Card 3: WQ7 -->
-    <article class="card card-wq7">
-      <div class="card-glow"></div>
-
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-          <line x1="8" y1="21" x2="16" y2="21"/>
-          <line x1="12" y1="17" x2="12" y2="21"/>
-          <polyline points="6 8 10 12 14 8 18 12"/>
-        </svg>
-      </div>
-
-      <div class="card-title-row">
-        <h2 class="card-title">Wireless Q7 Portal</h2>
-        <span class="card-abbr">WQ7</span>
-      </div>
-
-      <p class="card-description">Mission-critical telecom transaction terminal supporting real-time inventory, invoicing, and carrier gateways.</p>
-
-      <ul class="features-list">
-        <li class="feature-item"><span class="dot"></span>Orders &amp; transaction dashboard</li>
-        <li class="feature-item"><span class="dot"></span>Multi-carrier inventory sync</li>
-        <li class="feature-item"><span class="dot"></span>Invoice generation &amp; tracking</li>
-        <li class="feature-item"><span class="dot"></span>User preferences &amp; roles</li>
-      </ul>
-
-      <div class="divider"></div>
-
-      <a class="cta-btn" href="https://claude.ai/artifact/7VVhMMkfXoMqB292QsTJtN?sk=eotsHCP6hZkuQKTP9-fTbQ#artboard-69f5f0c7be0d" target="_blank" rel="noopener noreferrer">
-        Launch WQ7
         <span class="cta-arrow">&rarr;</span>
       </a>
     </article>
